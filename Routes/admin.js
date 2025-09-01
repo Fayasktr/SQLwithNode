@@ -1,12 +1,14 @@
-let express = require('express')
-const { register } = require('module')
+import express from "express"
+import { loadLogin,login, loadDashboard,logout,edituser,deleteuser, addUser} from "../controller/adminController.js"
+
 let router= express.Router()
 
-router.get('/login',(req,res)=>{
-    // res.render('user/login')
-})
-router.get('/register',(req,res)=>{
-    // res.render(user/register)
-})
+router.get('/login',loadLogin)
+router.post('/login',login)
+router.get('/dashboard',loadDashboard)
+router.get('/logout',logout)
+router.post('/edituser',edituser)
+router.post('/deleteuser',deleteuser)
+router.post('/adduser',addUser)
 
-module.exports=router
+export default router

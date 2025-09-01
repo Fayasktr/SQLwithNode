@@ -4,6 +4,7 @@
     <div class="register-container">
         <h2>Create Account</h2>
         <form method="post" action="/user/register" novalidate>
+            <input type="text" id="message" value="{{{message}}}" hidden>
             <div class="input-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" name="email" placeholder="Enter your email" >
@@ -18,13 +19,18 @@
             </div>
             <button type="submit" class="register-btn">Register</button>
             <div class="extra-links">
-                <p>Already have an account? <a href="#">Login here</a></p>
+                <p>Already have an account? <a href="/user/login">Login here</a></p>
             </div>
         </form>
     </div>
 </body>
 
 <script>
+    let msg =document.getElementById('message').value
+    if(msg){
+        swal(msg)
+    }
+    
     document.addEventListener('DOMContentLoaded',function(){
         document.querySelector('form').addEventListener('submit',formValidate)
     })

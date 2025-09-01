@@ -1,16 +1,17 @@
-let express = require('express')
+import express from "express"
+import {registerUser,login ,loadHome,loadLogin,loadRegister,logout} from "../controller/userController.js"
+import {checkSession,isLogin} from "../middleware/auth.js"
+import { log } from "console"
 let router= express.Router()
 
-router.get("/login",(req,res)=>{
-    res.render('user/login')
-})
+router.get("/login",isLogin,loadLogin)
+router.post('/login',login)
 
-router.get('/register',(req,res)=>{
-    res.render('user/register')
-})
-router.post('/register',(req,res)=>{
-    console.log(req.body);
-   
-})
+router.get('/register',isLogin,loadRegister)
+router.post('/register',registerUser)
 
-module.exports=router
+router.get('/home',checkSession,loadHome)
+router.get('/logout',checkSession,logout)
+export default router
+
+

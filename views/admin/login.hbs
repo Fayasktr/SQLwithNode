@@ -1,22 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
 
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
 
+    .login-container {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 1.5rem;
+      color: #333;
+      font-size: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 6px rgba(102, 126, 234, 0.5);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #5563c1;
+    }
+
+    .extra-links {
+      margin-top: 1rem;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
 <body>
-    <div class="login-container">
-        <h2>Login</h2>
-        <form>
-            <div class="input-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Enter your username" required>
-            </div>
-            <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter your password" required>
-            </div>
-            <button type="submit" class="login-btn">Login</button>
-            <div class="extra-links">
-                <p><a href="#">Forgot Password?</a></p>
-                <p>Don't have an account? <a href="#">Sign up</a></p>
-            </div>
-        </form>
-    </div>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form method="post" action="/admin/login" novalidate>
+    <input type="text" id="message" value="{{{message}}}" hidden>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input name="email" type="email" id="email" placeholder="Enter your email"/>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input name="password" type="password" id="password" placeholder="Enter your password"/>
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+      <div class="extra-links">
+        <p><a href="#">Forgot Password?</a></p>
+        <p>Don't have an account? <a href="#">Sign Up</a></p>
+      </div>
+    </form>
+  </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelector('form').addEventListener('submit',formValidate)
+  })
+    function formValidate(e){
+        e.preventDefault
+        let email =  document.getElementById('email').value
+        let password = document.getElementById('password').value
+        if(email=="" || password==""){
+            swal({
+              title: "Error",
+              text: "All fields are requied!",
+              icon: "error",
+            });  
+            return false
+        }
+        e.target.submit()
+        return true
+    }
+    let msg=document.getElementById('message').value
+    if(msg){
+      swal(msg)
+    }
+</script>
+
 </body>
+</html>

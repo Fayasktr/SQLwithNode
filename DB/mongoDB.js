@@ -1,4 +1,4 @@
-let mongoose= require('mongoose')
+import mongoose from 'mongoose'
 
 let connectDB=async()=>{
     try{
@@ -9,4 +9,5 @@ let connectDB=async()=>{
         throw err
     }    
 }
-module.exports=connectDB
+
+export {connectDB}

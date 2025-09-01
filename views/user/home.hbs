@@ -1,0 +1,11 @@
+<input id="msg" type="text" value="{{{message}}}" hidden>
+<h1>Home page</h1>
+<a href="/user/logout">
+<button>LogOut</button>
+</a>
+<script>
+    let msg= document.getElementById('msg').value
+    if(msg){
+        swal('Successfully login')
+    }
+</script>
