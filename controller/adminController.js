@@ -6,18 +6,14 @@ import usermodel from "../model/usermodel.js"
 
 let loadLogin=asyncHandler((req,res)=>{
 
-    let admin = req.session.admin
-    if(admin) return res.redirect('/admin/dashboard')
+    
     res.render('admin/login')
 })
 let login=asyncHandler(async(req,res)=>{
     
     
     let {email,password}=req.body
-    console.log(email)
     let admin=await adminmodel.findOne({email})
-    
-    
     if(!admin) return res.render('admin/login',{message:"Invalid credentials"})
     let isMatch= await bcrypt.compare(password,admin.password)
     if(!isMatch) return res.render('admin/login',{message:"Incorrect password"})
@@ -28,10 +24,8 @@ let login=asyncHandler(async(req,res)=>{
 
 let loadDashboard=asyncHandler(async(req,res)=>{
     let {message}=req.query
-    let admin=req.session.admin
-    if(!admin)return res.redirect('/admin/login')
+    
     let user =await usermodel.find({})
-console.log(user);
 
     res.render('admin/dashboard',{user,message})
 
@@ -56,7 +50,6 @@ let deleteuser=asyncHandler(async(req,res)=>{
 let addUser=asyncHandler(async(req,res)=>{
     try{
         let {email,password}=req.body
-        console.log(req.body)
     let hashedPassword=await bcrypt.hash(password,10)
     let newuser= new usermodel({
         email,
@@ -69,6 +62,18 @@ let addUser=asyncHandler(async(req,res)=>{
         throw(err)
     }
 })
+let search= asyncHandler(async(req,res)=>{
+    try{
+       let {search}= req.body
+       console.log(req.body)
+       let user=await usermodel.findOne({email:search})
+       console.log(user)
+       res.render('admin/dashboard',{user:[user]})
+
+    }catch(err){
+        throw err
+    }
+})
 
 
-export {loadLogin,login,loadDashboard,logout,edituser,deleteuser,addUser}
+export {loadLogin,login,loadDashboard,logout,edituser,deleteuser,addUser,search}
